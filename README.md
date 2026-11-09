@@ -67,6 +67,8 @@ sizelens/
    ```
    결과물은 `target\release\bundle\nsis\SizeLens_0.1.0_x64-setup.exe`와 `target\release\bundle\msi\`에 생깁니다.
 
+**자동 배포**: `main`에 push하면 GitHub Actions가 Windows 설치 파일을 빌드해 Release에 올립니다(`.github/workflows/release.yml`). 새 버전을 내려면 `src-tauri/tauri.conf.json`과 `src-tauri/Cargo.toml`의 `version`을 올리고 push하세요.
+
 핵심 로직 테스트는 `cargo test -p sizelens-core`로 돌립니다.
 
 UI만 고칠 때는 프로젝트 루트에서 `python -m http.server`를 실행한 뒤 `http://localhost:8000/ui/`를 열면 됩니다. Rust 빌드 없이 가짜 데이터로 화면을 확인할 수 있습니다.
