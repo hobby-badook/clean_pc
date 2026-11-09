@@ -1,0 +1,437 @@
+[
+  {
+    "id": "windows_pagefile",
+    "patterns": ["?:/pagefile.sys"],
+    "title": "가상 메모리 페이지 파일",
+    "description": "RAM이 부족할 때 Windows가 메모리 내용을 디스크로 내리는 공간입니다. 항상 사용 중이라 직접 지울 수 없고, 지워서도 안 됩니다.",
+    "safety": "protected",
+    "action": "system_tool",
+    "how": "크기를 줄이려면: 시스템 속성 → 고급 → 성능 '설정' → 고급 → 가상 메모리 '변경'. RAM이 충분하지 않으면 줄이지 마세요."
+  },
+  {
+    "id": "windows_hiberfil",
+    "patterns": ["?:/hiberfil.sys"],
+    "title": "최대 절전 모드 파일",
+    "description": "최대 절전 모드와 '빠른 시작'이 RAM 내용을 저장하는 파일입니다. 보통 RAM 크기의 40~75% 정도를 차지합니다.",
+    "safety": "protected",
+    "action": "system_tool",
+    "how": "최대 절전 모드를 안 쓴다면 관리자 명령 프롬프트에서 `powercfg /h off` 실행 → 파일이 자동으로 사라집니다. 빠른 시작도 함께 꺼집니다. 되돌리려면 `powercfg /h on`."
+  },
+  {
+    "id": "windows_swapfile",
+    "patterns": ["?:/swapfile.sys"],
+    "title": "스토어 앱용 스왑 파일",
+    "description": "Microsoft Store 앱을 일시 중단할 때 쓰는 파일입니다. 페이지 파일 설정을 따르며 보통 크지 않습니다.",
+    "safety": "protected",
+    "action": "system_tool",
+    "how": "페이지 파일을 끄면 함께 사라지지만 권장하지 않습니다. 그대로 두세요."
+  },
+  {
+    "id": "windows_winsxs",
+    "patterns": ["?:/windows/winsxs/**"],
+    "title": "Windows 구성 요소 저장소 (WinSxS)",
+    "description": "업데이트와 기능 설치에 필요한 시스템 구성 요소입니다. 하드 링크가 많아 탐색기에 보이는 크기가 실제보다 큽니다.",
+    "safety": "protected",
+    "action": "system_tool",
+    "how": "관리자 명령 프롬프트에서 `Dism /Online /Cleanup-Image /StartComponentCleanup` 실행. 파일을 직접 지우면 Windows가 손상됩니다."
+  },
+  {
+    "id": "windows_update_cache",
+    "patterns": ["?:/windows/softwaredistribution/download/**"],
+    "title": "Windows 업데이트 다운로드 캐시",
+    "description": "이미 설치가 끝난 업데이트의 설치 파일입니다. 지워도 시스템에는 문제가 없습니다.",
+    "safety": "caution",
+    "action": "system_tool",
+    "how": "설정 → 시스템 → 저장소 → 임시 파일 → 'Windows 업데이트 정리' 선택 후 제거. 업데이트가 진행 중일 때는 하지 마세요.",
+    "inAppDelete": false
+  },
+  {
+    "id": "windows_installer_cache",
+    "patterns": ["?:/windows/installer/**"],
+    "title": "프로그램 설치 정보 캐시 (MSI)",
+    "description": "설치된 프로그램의 MSI 설치 파일과 패치입니다. 지우면 해당 프로그램의 업데이트·복구·제거가 깨집니다.",
+    "safety": "protected",
+    "action": "system_tool",
+    "how": "직접 지우지 마세요. 공간이 필요하면 안 쓰는 프로그램을 제거하면 관련 파일이 함께 정리됩니다."
+  },
+  {
+    "id": "windows_temp",
+    "patterns": ["?:/windows/temp/**"],
+    "title": "Windows 임시 파일",
+    "description": "시스템과 설치 프로그램이 쓰고 남긴 임시 파일입니다.",
+    "safety": "safe",
+    "action": "system_tool",
+    "how": "설정 → 시스템 → 저장소 → 임시 파일에서 '임시 파일' 선택 후 제거.",
+    "inAppDelete": false
+  },
+  {
+    "id": "windows_memory_dump",
+    "patterns": ["?:/windows/memory.dmp", "?:/windows/minidump/**", "?:/windows/livekernelreports/**"],
+    "title": "블루스크린·커널 오류 덤프",
+    "description": "시스템 오류가 났을 때 기록된 메모리 덤프입니다. 오류 원인을 분석할 게 아니면 필요 없습니다.",
+    "safety": "safe",
+    "action": "system_tool",
+    "how": "설정 → 시스템 → 저장소 → 임시 파일 → '시스템 오류 메모리 덤프 파일' 선택 후 제거.",
+    "inAppDelete": false
+  },
+  {
+    "id": "windows_system",
+    "patterns": ["?:/windows/**"],
+    "title": "Windows 시스템 파일",
+    "description": "운영체제가 사용하는 파일입니다.",
+    "safety": "protected",
+    "action": "system_tool",
+    "how": "직접 지우지 마세요. 설정 → 시스템 → 저장소 → 임시 파일에서 정리할 수 있는 항목을 확인하세요."
+  },
+  {
+    "id": "windows_old",
+    "patterns": ["?:/windows.old/**"],
+    "title": "이전 Windows 설치 백업",
+    "description": "Windows 업그레이드 전 버전의 백업입니다. 지우면 이전 버전으로 되돌릴 수 없습니다. 업그레이드 후 약 10일이 지나면 자동으로 삭제됩니다.",
+    "safety": "caution",
+    "action": "system_tool",
+    "how": "설정 → 시스템 → 저장소 → 임시 파일 → '이전 Windows 설치' 선택 후 제거. 일반 삭제는 권한 문제로 실패합니다.",
+    "inAppDelete": false
+  },
+  {
+    "id": "system_restore",
+    "patterns": ["?:/system volume information/**"],
+    "title": "시스템 복원 지점",
+    "description": "시스템 복원과 볼륨 섀도 복사본 데이터입니다.",
+    "safety": "protected",
+    "action": "system_tool",
+    "how": "시작 → '복원 지점 만들기' → 구성에서 최대 사용량을 줄이거나 이전 복원 지점을 삭제하세요."
+  },
+  {
+    "id": "recycle_bin",
+    "patterns": ["?:/$recycle.bin/**"],
+    "title": "휴지통에 있는 파일",
+    "description": "이미 지운 파일이 휴지통에 남아 공간을 차지하고 있습니다.",
+    "safety": "safe",
+    "action": "system_tool",
+    "how": "바탕 화면 휴지통 우클릭 → '휴지통 비우기'. 복구할 파일이 없는지 먼저 확인하세요.",
+    "inAppDelete": false
+  },
+  {
+    "id": "steam_cache",
+    "patterns": ["**/steamapps/shadercache/**", "**/steamapps/downloading/**", "**/steamapps/temp/**"],
+    "title": "Steam 셰이더 캐시 / 다운로드 임시 파일",
+    "description": "게임 셰이더 캐시와 다운로드 중 임시 파일입니다. 지우면 필요할 때 다시 생성되거나 다시 받습니다.",
+    "safety": "safe",
+    "action": "app_setting",
+    "how": "Steam → 설정 → 다운로드 → '다운로드 캐시 지우기'. 셰이더 캐시는 게임 속성 → 설치된 파일에서 정리할 수 있습니다.",
+    "inAppDelete": false
+  },
+  {
+    "id": "steam_games",
+    "patterns": ["**/steamapps/common/**"],
+    "title": "Steam 게임 설치 파일",
+    "description": "Steam으로 설치한 게임입니다. 파일을 직접 지우면 Steam이 게임을 손상된 상태로 인식합니다.",
+    "safety": "caution",
+    "action": "uninstall",
+    "how": "Steam 라이브러리 → 게임 우클릭 → 관리 → '제거'. 클라우드 저장을 지원하는 게임은 진행 상황이 보존됩니다.",
+    "inAppDelete": false
+  },
+  {
+    "id": "program_files",
+    "patterns": ["?:/program files/**", "?:/program files (x86)/**"],
+    "title": "설치된 프로그램 파일",
+    "description": "설치된 프로그램의 본체입니다. 직접 지우면 프로그램이 망가지고 레지스트리와 설정 찌꺼기가 남습니다.",
+    "safety": "danger",
+    "action": "uninstall",
+    "how": "설정 → 앱 → 설치된 앱에서 해당 프로그램을 '제거'하세요.",
+    "inAppDelete": false
+  },
+  {
+    "id": "bluestacks",
+    "patterns": ["?:/programdata/bluestacks*/**", "**/bluestacks_nxt/**"],
+    "title": "BlueStacks 안드로이드 에뮬레이터 디스크",
+    "description": "BlueStacks 인스턴스(설치한 앱과 데이터)가 저장된 가상 디스크입니다.",
+    "safety": "caution",
+    "action": "app_setting",
+    "how": "BlueStacks 멀티 인스턴스 매니저에서 안 쓰는 인스턴스를 삭제하거나, 설정 → 앱에서 BlueStacks를 제거하세요.",
+    "inAppDelete": false
+  },
+  {
+    "id": "google_play_games",
+    "patterns": ["**/appdata/local/google/play games/**"],
+    "title": "PC용 Google Play 게임즈 가상 디스크",
+    "description": "Play 게임즈가 내부에서 돌리는 Android 가상 머신의 데이터 디스크입니다. 설치한 게임, 게임 데이터, 로그인 정보가 모두 들어 있습니다. 표시 크기가 커도 희소 파일이라 실제 사용량은 훨씬 작을 수 있습니다.",
+    "safety": "caution",
+    "action": "uninstall",
+    "how": "안 쓰면 설정 → 앱에서 'Google Play 게임즈' 제거. 계속 쓰면 앱 안에서 안 하는 게임만 제거. 직접 지울 때는 트레이 아이콘까지 완전히 종료한 뒤 지우세요(재실행 시 빈 디스크로 다시 생성)."
+  },
+  {
+    "id": "android_avd",
+    "patterns": ["**/.android/avd/**"],
+    "title": "Android Studio 에뮬레이터 이미지",
+    "description": "Android 가상 기기(AVD)의 디스크와 스냅샷입니다. 지우면 해당 가상 기기의 데이터가 사라집니다.",
+    "safety": "caution",
+    "action": "app_setting",
+    "how": "Android Studio → Device Manager에서 안 쓰는 기기를 삭제하거나 'Wipe Data'를 실행하세요.",
+    "inAppDelete": false
+  },
+  {
+    "id": "wsl_distro",
+    "patterns": ["**/appdata/local/packages/*/localstate/ext4.vhdx", "**/appdata/local/wsl/**/*.vhdx"],
+    "title": "WSL 리눅스 배포판 디스크",
+    "description": "WSL 배포판 전체(홈 디렉터리, 설치한 패키지, 데이터셋)가 들어 있는 가상 디스크입니다. 리눅스 안에서 파일을 지워도 이 파일은 자동으로 줄어들지 않습니다.",
+    "safety": "danger",
+    "action": "app_setting",
+    "how": "공간만 회수하려면 리눅스 안에서 파일 정리 → `wsl --shutdown` → `wsl --manage <배포판> --set-sparse true`. 배포판을 통째로 지우려면 `wsl --unregister <배포판>` (복구 불가, 먼저 `wsl --export`로 백업).",
+    "inAppDelete": false
+  },
+  {
+    "id": "docker_desktop",
+    "patterns": ["**/appdata/local/docker/wsl/**", "?:/programdata/dockerdesktop/**"],
+    "title": "Docker Desktop 데이터 디스크",
+    "description": "Docker 이미지, 컨테이너, 볼륨, 빌드 캐시가 모두 들어 있는 가상 디스크입니다.",
+    "safety": "danger",
+    "action": "app_setting",
+    "how": "`docker system df`로 사용량 확인 → `docker system prune -a`(안 쓰는 이미지·컨테이너 정리), `docker builder prune`(빌드 캐시). 볼륨까지 지우려면 `--volumes` 추가(데이터 삭제 주의).",
+    "inAppDelete": false
+  },
+  {
+    "id": "vm_disk",
+    "patterns": ["**/*.vmdk", "**/*.vdi", "**/*.vhd", "**/*.vhdx", "**/*.qcow2"],
+    "title": "가상 머신 디스크",
+    "description": "VirtualBox, VMware, Hyper-V 등 가상 머신의 디스크입니다. 지우면 그 VM 안의 모든 데이터가 사라집니다.",
+    "safety": "danger",
+    "action": "app_setting",
+    "how": "가상화 프로그램의 관리자에서 VM을 삭제하세요. 파일만 지우면 관리자에 깨진 VM 항목이 남습니다."
+  },
+  {
+    "id": "huggingface_cache",
+    "patterns": ["**/.cache/huggingface/**"],
+    "title": "Hugging Face 모델·데이터셋 캐시",
+    "description": "transformers, diffusers, datasets가 받아 둔 모델과 데이터셋입니다. 지우면 다음 사용 때 다시 다운로드합니다. blob 파일 하나만 지우면 해당 모델이 깨집니다.",
+    "safety": "caution",
+    "action": "app_setting",
+    "how": "모델 단위로 지우세요: `hf cache scan`으로 확인 후 `hf cache delete`(구버전 CLI: `huggingface-cli delete-cache`). 또는 hub/models--<이름> 폴더를 통째로 삭제.",
+    "inAppDelete": false
+  },
+  {
+    "id": "torch_cache",
+    "patterns": ["**/.cache/torch/**"],
+    "title": "PyTorch 사전학습 가중치 캐시",
+    "description": "torch.hub, torchvision 등이 받아 둔 가중치 파일입니다. 지우면 필요할 때 다시 다운로드합니다.",
+    "safety": "safe",
+    "action": "delete",
+    "how": "그냥 지워도 됩니다. 오프라인 환경에서 쓰는 모델이면 남겨 두세요."
+  },
+  {
+    "id": "pip_cache",
+    "patterns": ["**/appdata/local/pip/cache/**", "**/.cache/pip/**"],
+    "title": "pip 다운로드 캐시",
+    "description": "pip가 설치할 때 받아 둔 패키지 파일입니다. 지워도 설치된 패키지에는 영향이 없습니다.",
+    "safety": "safe",
+    "action": "delete",
+    "how": "`pip cache purge`로 한 번에 정리하는 게 가장 깔끔합니다."
+  },
+  {
+    "id": "conda_pkgs",
+    "patterns": ["**/anaconda3/pkgs/**", "**/miniconda3/pkgs/**", "**/miniforge3/pkgs/**", "**/.conda/pkgs/**"],
+    "title": "conda 패키지 캐시",
+    "description": "conda가 받아 둔 패키지 압축 파일과 압축 해제본입니다. 일부는 환경에서 하드 링크로 쓰이고 있어 개별 파일을 지우면 꼬일 수 있습니다.",
+    "safety": "safe",
+    "action": "app_setting",
+    "how": "`conda clean --all` 실행 (사용 중인 패키지는 알아서 남깁니다).",
+    "inAppDelete": false
+  },
+  {
+    "id": "conda_envs",
+    "patterns": ["**/anaconda3/envs/**", "**/miniconda3/envs/**", "**/miniforge3/envs/**", "**/.conda/envs/**"],
+    "title": "conda 가상환경",
+    "description": "conda 가상환경에 설치된 패키지입니다. 파일 하나만 지우면 환경이 깨집니다.",
+    "safety": "caution",
+    "action": "app_setting",
+    "how": "안 쓰는 환경을 통째로 제거: `conda env list`로 확인 후 `conda env remove -n <이름>`.",
+    "inAppDelete": false
+  },
+  {
+    "id": "npm_cache",
+    "patterns": ["**/appdata/local/npm-cache/**", "**/.npm/_cacache/**"],
+    "title": "npm 캐시",
+    "description": "npm이 받아 둔 패키지 캐시입니다.",
+    "safety": "safe",
+    "action": "app_setting",
+    "how": "`npm cache clean --force` 실행.",
+    "inAppDelete": false
+  },
+  {
+    "id": "node_modules",
+    "patterns": ["**/node_modules/**"],
+    "title": "Node.js 프로젝트 의존성",
+    "description": "프로젝트의 npm 패키지입니다. `npm install`로 언제든 다시 만들 수 있지만, 파일 하나만 지우면 프로젝트가 깨집니다.",
+    "safety": "caution",
+    "action": "delete",
+    "how": "안 쓰는 프로젝트의 node_modules 폴더를 통째로 지우세요. 필요해지면 `npm install`.",
+    "inAppDelete": false
+  },
+  {
+    "id": "gradle_cache",
+    "patterns": ["**/.gradle/caches/**", "**/.m2/repository/**"],
+    "title": "Gradle / Maven 의존성 캐시",
+    "description": "Java/Android 빌드 도구가 받아 둔 라이브러리입니다. 지우면 다음 빌드 때 다시 받습니다.",
+    "safety": "safe",
+    "action": "delete",
+    "how": "빌드 중이 아닐 때 폴더째 지워도 됩니다."
+  },
+  {
+    "id": "git_internal",
+    "patterns": ["**/.git/**"],
+    "title": "Git 저장소 내부 데이터",
+    "description": "커밋 기록과 객체가 저장된 곳입니다. 파일을 직접 지우면 저장소가 손상됩니다.",
+    "safety": "danger",
+    "action": "app_setting",
+    "how": "`git gc --prune=now`로 정리하거나, LFS를 쓰면 `git lfs prune`. 큰 파일이 기록에 남아 있으면 git filter-repo가 필요합니다.",
+    "inAppDelete": false
+  },
+  {
+    "id": "wandb_logs",
+    "patterns": ["**/wandb/run-*/**", "**/wandb/offline-run-*/**"],
+    "title": "Weights & Biases 로컬 실행 기록",
+    "description": "wandb 실행의 로컬 사본입니다. 서버에 동기화된 실행이면 지워도 웹에서 볼 수 있습니다. offline-run은 동기화 전일 수 있습니다.",
+    "safety": "caution",
+    "action": "app_setting",
+    "how": "`wandb sync --clean`으로 동기화가 끝난 실행만 정리하세요."
+  },
+  {
+    "id": "shader_cache",
+    "patterns": ["**/appdata/local/nvidia/dxcache/**", "**/appdata/local/nvidia/glcache/**", "**/appdata/local/d3dscache/**", "**/appdata/local/amd/dxcache/**", "**/appdata/locallow/nvidia/perdrivercache/**"],
+    "title": "그래픽 드라이버 셰이더 캐시",
+    "description": "게임과 그래픽 프로그램의 컴파일된 셰이더입니다. 지우면 다시 만들어지며, 게임 첫 실행 때 잠깐 끊길 수 있습니다.",
+    "safety": "safe",
+    "action": "delete",
+    "how": "그냥 지워도 됩니다. 사용 중인 파일은 삭제가 실패할 수 있는데 정상입니다."
+  },
+  {
+    "id": "nvidia_installer",
+    "patterns": ["?:/programdata/nvidia corporation/downloader/**", "?:/nvidia/**", "?:/amd/**"],
+    "title": "그래픽 드라이버 설치 파일 잔여물",
+    "description": "드라이버 설치 때 압축을 풀어 둔 파일과 다운로드 사본입니다. 설치가 끝났으면 필요 없습니다.",
+    "safety": "safe",
+    "action": "delete",
+    "how": "그냥 지워도 됩니다."
+  },
+  {
+    "id": "user_temp",
+    "patterns": ["**/appdata/local/temp/**"],
+    "title": "사용자 임시 파일",
+    "description": "프로그램이 작업하다 남긴 임시 파일입니다. 실행 중인 프로그램이 쓰는 파일은 삭제가 실패하는데 정상입니다.",
+    "safety": "safe",
+    "action": "delete",
+    "how": "그냥 지워도 됩니다. 한 번에 정리하려면 설정 → 시스템 → 저장소 → 임시 파일."
+  },
+  {
+    "id": "crash_dumps",
+    "patterns": ["**/appdata/local/crashdumps/**", "**/*.dmp", "**/*.mdmp", "**/*.hdmp"],
+    "title": "프로그램 충돌 덤프",
+    "description": "프로그램이 비정상 종료될 때 기록된 메모리 덤프입니다. 개발자에게 보내 분석할 게 아니면 필요 없습니다.",
+    "safety": "safe",
+    "action": "delete",
+    "how": "그냥 지워도 됩니다."
+  },
+  {
+    "id": "browser_cache",
+    "patterns": ["**/user data/*/cache/**", "**/user data/*/code cache/**", "**/user data/*/gpucache/**", "**/user data/*/service worker/cachestorage/**", "**/firefox/profiles/*/cache2/**"],
+    "title": "브라우저 캐시",
+    "description": "웹페이지 이미지·스크립트 캐시입니다. 지우면 처음 방문할 때 조금 느려질 뿐 로그인이나 기록에는 영향이 없습니다.",
+    "safety": "safe",
+    "action": "app_setting",
+    "how": "브라우저에서 Ctrl+Shift+Delete → '캐시된 이미지 및 파일'만 선택해 삭제하는 게 가장 깔끔합니다. 브라우저를 닫은 상태라면 직접 지워도 됩니다."
+  },
+  {
+    "id": "browser_profile",
+    "patterns": ["**/appdata/local/google/chrome/user data/**", "**/appdata/local/microsoft/edge/user data/**", "**/appdata/local/naver/naver whale/user data/**", "**/appdata/roaming/mozilla/firefox/profiles/**"],
+    "title": "브라우저 프로필 데이터",
+    "description": "방문 기록, 쿠키, 로그인 정보, 확장 프로그램 데이터입니다. 파일을 직접 지우면 프로필이 깨질 수 있습니다.",
+    "safety": "caution",
+    "action": "app_setting",
+    "how": "브라우저 설정 → 인터넷 사용 기록 삭제에서 필요한 항목만 정리하세요.",
+    "inAppDelete": false
+  },
+  {
+    "id": "kakaotalk_data",
+    "patterns": ["**/appdata/local/kakao/kakaotalk/**"],
+    "title": "카카오톡 PC 데이터",
+    "description": "카카오톡 PC의 대화방 사진·동영상·파일 캐시와 대화 데이터입니다. 직접 지우면 대화 내용이나 받은 파일이 사라질 수 있습니다.",
+    "safety": "caution",
+    "action": "app_setting",
+    "how": "카카오톡 PC 설정의 저장 공간/캐시 정리 메뉴를 쓰는 게 안전합니다. 필요한 파일은 먼저 따로 저장해 두세요.",
+    "inAppDelete": false
+  },
+  {
+    "id": "kakaotalk_received",
+    "patterns": ["**/카카오톡 받은 파일/**"],
+    "title": "카카오톡으로 받은 파일",
+    "description": "카카오톡에서 저장한 파일입니다. 개인 파일이므로 내용을 확인하고 판단하세요.",
+    "safety": "caution",
+    "action": "review",
+    "how": "탐색기에서 열어 필요 없는 파일만 지우세요."
+  },
+  {
+    "id": "onedrive",
+    "patterns": ["**/onedrive/**", "**/onedrive - */**"],
+    "title": "OneDrive 동기화 파일",
+    "description": "OneDrive 폴더에서 지우면 클라우드와 다른 기기에서도 함께 삭제됩니다.",
+    "safety": "caution",
+    "action": "app_setting",
+    "how": "클라우드에는 남기고 PC 공간만 확보하려면: 파일 우클릭 → '공간 확보'. 완전히 지울 때만 삭제하세요.",
+    "inAppDelete": false
+  },
+  {
+    "id": "model_weights",
+    "patterns": ["**/*.ckpt", "**/*.pt", "**/*.pth", "**/*.safetensors", "**/*.onnx", "**/*.h5", "**/*.gguf", "**/*.bin.index.json"],
+    "title": "모델 가중치 / 학습 체크포인트",
+    "description": "학습된 모델 파일입니다. 공개 모델을 받은 것이면 다시 받을 수 있지만, 직접 학습한 체크포인트는 지우면 재학습해야 합니다.",
+    "safety": "caution",
+    "action": "review",
+    "how": "실험 기록과 대조해서 최종·최고 성능 체크포인트만 남기고 중간 epoch 체크포인트를 정리하세요."
+  },
+  {
+    "id": "downloads_installers",
+    "patterns": ["**/downloads/**/*.iso", "**/downloads/**/*.msi", "**/downloads/**/*.exe", "**/downloads/**/*.zip", "**/downloads/**/*.7z", "**/downloads/**/*.rar", "**/downloads/**/*.dmg"],
+    "title": "다운로드한 설치 파일 / 압축 파일",
+    "description": "이미 설치했거나 압축을 풀었다면 보통 다시 필요 없습니다.",
+    "safety": "caution",
+    "action": "review",
+    "how": "설치 완료·압축 해제 여부를 확인하고 지우세요. 다시 구하기 어려운 파일이면 남겨 두세요."
+  },
+  {
+    "id": "downloads",
+    "patterns": ["**/downloads/**"],
+    "title": "다운로드 폴더의 파일",
+    "description": "직접 받은 개인 파일입니다.",
+    "safety": "caution",
+    "action": "review",
+    "how": "탐색기에서 내용을 확인하고 판단하세요."
+  },
+  {
+    "id": "video_files",
+    "patterns": ["**/*.mp4", "**/*.mkv", "**/*.mov", "**/*.avi", "**/*.wmv"],
+    "title": "동영상 파일",
+    "description": "개인 동영상일 가능성이 높습니다.",
+    "safety": "caution",
+    "action": "review",
+    "how": "내용을 확인하고, 보관이 필요하면 외장 디스크나 클라우드로 옮기세요."
+  },
+  {
+    "id": "archive_files",
+    "patterns": ["**/*.zip", "**/*.7z", "**/*.rar", "**/*.tar", "**/*.tar.gz", "**/*.iso"],
+    "title": "압축 파일 / 디스크 이미지",
+    "description": "백업이나 받아 둔 파일일 수 있습니다.",
+    "safety": "caution",
+    "action": "review",
+    "how": "같은 내용이 이미 풀려 있는지 확인하고 판단하세요."
+  },
+  {
+    "id": "log_files",
+    "patterns": ["**/*.log", "**/*.etl"],
+    "title": "로그 파일",
+    "description": "프로그램 실행 기록입니다. 문제를 추적하는 중이 아니면 보통 필요 없습니다.",
+    "safety": "safe",
+    "action": "delete",
+    "how": "그냥 지워도 됩니다. 계속 커지면 해당 프로그램의 로그 설정을 확인하세요."
+  }
+]

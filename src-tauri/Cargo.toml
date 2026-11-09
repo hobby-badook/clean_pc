@@ -1,0 +1,16 @@
+[package]
+name = "sizelens"
+version = "0.1.0"
+edition = "2021"
+description = "큰 파일을 찾고, 무엇인지 설명하고, 안전하게 휴지통으로 보내는 Windows 앱"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+sizelens-core = { path = "../core" }
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+trash = "5"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }

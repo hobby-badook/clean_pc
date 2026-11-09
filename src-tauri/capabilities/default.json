@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "메인 창: 이벤트 수신만 허용 (앱 커맨드는 기본 허용)",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

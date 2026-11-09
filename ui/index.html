@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SizeLens</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="3.4" height="8" rx="1" class="b1"/><rect x="7.6" y="8" width="3.4" height="12" rx="1" class="b2"/><rect x="12.2" y="4" width="3.4" height="16" rx="1" class="b3"/><circle cx="16.2" cy="9.4" r="3.6" class="lens"/><path d="M18.8 12l3 3" class="lens"/></svg>
+      <span>SizeLens</span>
+    </div>
+
+    <form id="scanForm" class="scan-form" autocomplete="off">
+      <div id="roots" class="roots" role="group" aria-label="빠른 선택"></div>
+      <input id="root" class="root-input" type="text" spellcheck="false" placeholder="스캔할 폴더 경로 (예: C:\)" />
+      <label class="field">상위
+        <select id="topN">
+          <option value="50">50개</option>
+          <option value="100" selected>100개</option>
+          <option value="300">300개</option>
+        </select>
+      </label>
+      <label class="field">최소
+        <select id="minSize">
+          <option value="1">1 MB</option>
+          <option value="10" selected>10 MB</option>
+          <option value="100">100 MB</option>
+          <option value="1024">1 GB</option>
+        </select>
+      </label>
+      <button id="scanBtn" class="btn primary" type="submit">스캔</button>
+      <button id="cancelBtn" class="btn" type="button" hidden>중지</button>
+    </form>
+  </header>
+
+  <section id="progress" class="progress" hidden>
+    <div class="bar"><span></span></div>
+    <div class="progress-text">
+      <strong id="pFiles">0</strong> 파일 · <strong id="pBytes">0 B</strong> 확인
+      <span id="pCurrent" class="current"></span>
+    </div>
+  </section>
+
+  <section id="summary" class="summary" hidden>
+    <div class="stats" id="stats"></div>
+    <div class="controls">
+      <div class="seg" role="tablist" aria-label="정렬 기준">
+        <button type="button" data-sort="allocated" class="on" title="지우면 실제로 비는 용량 기준">확보 가능 용량순</button>
+        <button type="button" data-sort="logical" title="탐색기에 보이는 크기 기준">표시 크기순</button>
+      </div>
+      <div class="filters" id="filters"></div>
+    </div>
+  </section>
+
+  <main class="workspace">
+    <div class="list-pane">
+      <div id="empty" class="empty">
+        <h1>무엇이 공간을 차지하는지 찾아봅니다</h1>
+        <p>드라이브나 폴더를 고르고 <b>스캔</b>을 누르세요. 큰 파일마다 정체와 삭제 안전도, 정리 방법을 알려 줍니다.</p>
+        <ul>
+          <li>파일은 바로 지우지 않고 <b>휴지통</b>으로 보냅니다.</li>
+          <li>시스템 파일과 프로그램 본체는 앱에서 지울 수 없게 막혀 있습니다.</li>
+          <li>정렬 기본값은 <b>실제로 확보되는 용량</b>입니다. 희소 파일처럼 표시 크기만 큰 파일에 속지 않습니다.</li>
+        </ul>
+      </div>
+      <table id="table" class="table" hidden>
+        <thead>
+          <tr>
+            <th class="c-rank">#</th>
+            <th class="c-name">파일</th>
+            <th class="c-num" title="지우면 확보되는 용량">실제</th>
+            <th class="c-num" title="탐색기에 보이는 크기">표시</th>
+            <th class="c-safety">판단</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+
+    <aside id="detail" class="detail" aria-live="polite">
+      <div class="detail-empty">목록에서 파일을 고르면 여기에 설명이 나옵니다.</div>
+    </aside>
+  </main>
+
+  <dialog id="confirmDlg" class="dlg">
+    <form method="dialog">
+      <h2>휴지통으로 보낼까요?</h2>
+      <p id="confirmName" class="dlg-name"></p>
+      <p id="confirmPath" class="dlg-path"></p>
+      <p id="confirmNote" class="dlg-note"></p>
+      <div class="dlg-actions">
+        <button value="cancel" class="btn">취소</button>
+        <button value="ok" class="btn danger" id="confirmOk">휴지통으로 이동</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="aiDlg" class="dlg wide">
+    <form method="dialog" id="aiForm">
+      <h2>AI에게 설명 요청</h2>
+      <p class="dlg-note">아래 내용만 Anthropic API로 전송됩니다. 파일 내용은 보내지 않고, 경로의 사용자 이름은 가립니다.</p>
+      <pre id="aiPayload" class="payload"></pre>
+      <label class="key-field">Anthropic API 키
+        <input id="aiKey" type="password" placeholder="sk-ant-..." autocomplete="off" />
+      </label>
+      <p class="dlg-hint">키는 앱을 닫으면 사라집니다. 디스크에 저장하지 않습니다.</p>
+      <div class="dlg-actions">
+        <button value="cancel" class="btn">취소</button>
+        <button value="ok" class="btn primary">보내기</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
