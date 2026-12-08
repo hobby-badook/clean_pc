@@ -7,6 +7,15 @@ use globset::{GlobBuilder, GlobSet, GlobSetBuilder};
 use crate::normalize_path;
 use crate::rules::RuleSet;
 
+/// 차단 목록보다 먼저 확인하는 예외. 시스템·프로그램 폴더 안에 있어도
+/// 다시 받거나 다시 생성되는 것이 확실한 임시 파일만 둔다.
+/// (Steam은 기본으로 Program Files (x86) 아래에 설치된다.)
+const ALLOWED: &[&str] = &[
+    "?:/program files*/steam/steamapps/downloading/**",
+    "?:/program files*/steam/steamapps/temp/**",
+    "?:/program files*/steam/steamapps/shadercache/**",
+];
+
 const BLOCKED: &[(&str, &str)] = &[
     // Windows
     ("?:/*", "드라이브 루트의 시스템 파일"),
@@ -24,6 +33,17 @@ const BLOCKED: &[(&str, &str)] = &[
     ("/system/**", "macOS 시스템 폴더"),
 ];
 
+fn allowed_set() -> &'static GlobSet {
+    static SET: OnceLock<GlobSet> = OnceLock::new();
+    SET.get_or_init(|| {
+        let mut b = GlobSetBuilder::new();
+        for p in ALLOWED {
+            b.add(GlobBuilder::new(p).literal_separator(true).build().unwrap());
+        }
+        b.build().unwrap()
+    })
+}
+
 fn blocked_set() -> &'static GlobSet {
     static SET: OnceLock<GlobSet> = OnceLock::new();
     SET.get_or_init(|| {
@@ -38,6 +58,9 @@ fn blocked_set() -> &'static GlobSet {
 /// 코드에 고정된 차단 목록에 걸리면 이유를 돌려준다.
 pub fn hard_block_reason(path: &str) -> Option<&'static str> {
     let norm = normalize_path(path);
+    if allowed_set().is_match(&norm) {
+        return None;
+    }
     blocked_set()
         .matches(&norm)
         .into_iter()
@@ -86,6 +109,25 @@ mod tests {
         ] {
             assert!(hard_block_reason(p).is_none(), "{p}");
         }
+    }
+
+    #[test]
+    fn steam_temp_files_are_allowed() {
+        let rules = RuleSet::builtin();
+        for p in [
+            r"C:\Program Files (x86)\Steam\steamapps\downloading\1426210\Nuts\Content\Paks\pakchunk0-WindowsNoEditor.pak",
+            r"C:\Program Files (x86)\Steam\steamapps\shadercache\1426210\fozpipelinesv6\steamapp.foz",
+            r"C:\Program Files\Steam\steamapps\temp\x.tmp",
+        ] {
+            assert!(hard_block_reason(p).is_none(), "{p}");
+            assert!(delete_block_reason(&rules, p).is_none(), "{p}");
+            assert_eq!(rules.explain(p).safety, crate::Safety::Safe, "{p}");
+        }
+        // 설치된 게임 본체는 여전히 차단
+        let p = r"C:\Program Files (x86)\Steam\steamapps\common\It Takes Two\Nuts\Content\Paks\a.pak";
+        assert!(delete_block_reason(&rules, p).is_some());
+        // 예외가 Steam 밖으로 새지 않는지
+        assert!(hard_block_reason(r"C:\Program Files (x86)\Other\steamapps\downloading\x").is_some());
     }
 
     #[test]

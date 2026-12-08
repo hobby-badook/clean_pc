@@ -113,14 +113,22 @@
     "inAppDelete": false
   },
   {
-    "id": "steam_cache",
-    "patterns": ["**/steamapps/shadercache/**", "**/steamapps/downloading/**", "**/steamapps/temp/**"],
-    "title": "Steam 셰이더 캐시 / 다운로드 임시 파일",
-    "description": "게임 셰이더 캐시와 다운로드 중 임시 파일입니다. 지우면 필요할 때 다시 생성되거나 다시 받습니다.",
+    "id": "steam_downloading",
+    "patterns": ["**/steamapps/downloading/**", "**/steamapps/temp/**"],
+    "title": "Steam 다운로드 임시 파일 (받다가 멈춘 게임)",
+    "description": "Steam이 게임이나 업데이트를 받는 동안 쌓아 두는 임시 파일입니다. 다운로드가 끝나면 steamapps/common으로 옮겨지므로, 여기 오래 남아 있다면 받다가 멈춘 것입니다. 지우면 그 게임은 처음부터 다시 받아야 하지만 PC나 다른 게임에는 영향이 없습니다. 폴더 이름의 숫자는 Steam 앱 ID입니다.",
     "safety": "safe",
     "action": "app_setting",
-    "how": "Steam → 설정 → 다운로드 → '다운로드 캐시 지우기'. 셰이더 캐시는 게임 속성 → 설치된 파일에서 정리할 수 있습니다.",
-    "inAppDelete": false
+    "how": "Steam → 다운로드 화면에서 해당 게임을 대기열에서 빼거나, 라이브러리에서 우클릭 → 관리 → '제거'하면 Steam이 정리합니다. 그래도 남아 있으면 Steam을 완전히 종료한 뒤 이 앱에서 휴지통으로 보내거나 앱 ID 폴더를 통째로 지우세요."
+  },
+  {
+    "id": "steam_shadercache",
+    "patterns": ["**/steamapps/shadercache/**"],
+    "title": "Steam 셰이더 캐시",
+    "description": "게임별로 미리 컴파일해 둔 셰이더입니다. 지우면 게임을 처음 실행할 때 다시 만들어지며, 그동안 잠깐 끊길 수 있습니다.",
+    "safety": "safe",
+    "action": "delete",
+    "how": "Steam을 종료한 뒤 지우면 됩니다. 앞으로 쌓이지 않게 하려면 Steam → 설정 → 셰이더 사전 캐싱을 끄세요."
   },
   {
     "id": "steam_games",
